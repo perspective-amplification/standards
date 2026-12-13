@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective Amplification web app specimen</title>
+<link rel="stylesheet" href="pa-tokens.css">
+<style>
+  /* Specimen-only layout. Real apps should not need much beyond the tokens file. */
+  .row { display:flex; gap:var(--pa-2); flex-wrap:wrap; align-items:center; margin-bottom:var(--pa-4); }
+  .grid2 { display:grid; grid-template-columns: 2fr 1fr; gap:var(--pa-4); }
+  @media (max-width: 767px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="pa-app">
+  <header class="pa-appbar">
+    <img src="mark-on-dark.svg" alt="">
+    <span class="pa-appname">Tonestack</span>
+    <nav class="row" style="margin:0" aria-label="Main">
+      <a href="#" aria-current="page">Design</a><a href="#">Library</a><a href="#">Help</a>
+    </nav>
+    <span class="pa-spacer"></span>
+    <button class="pa-nav" id="theme" type="button">Dark theme</button>
+  </header>
+
+  <div class="pa-workspace">
+    <aside class="pa-sidebar" aria-label="Parameters">
+      <p class="pa-overline">Parameters</p>
+      <div class="pa-field"><label for="r1">Slope resistor</label>
+        <input id="r1" class="pa-input pa-value" value="56k"><span class="pa-hint">Use n, u, k and M, as in the schematics.</span></div>
+      <div class="pa-field"><label for="c1">Coupling capacitor</label>
+        <input id="c1" class="pa-input pa-value" value="22n"></div>
+      <div class="pa-field"><label for="v">Volume</label>
+        <input id="v" type="range" min="0" max="10" value="6"></div>
+      <div class="pa-field"><label for="bad">Supply</label>
+        <input id="bad" class="pa-input pa-value" value="19 V" aria-invalid="true" aria-describedby="bad-e">
+        <span class="pa-error" id="bad-e">Maximum is 18 V for this stage.</span></div>
+      <div class="row"><button class="pa-btn pa-btn--primary">Calculate</button><button class="pa-btn">Reset</button></div>
+    </aside>
+
+    <main class="pa-main pa-stack">
+      <div>
+        <p class="pa-overline">Tools &amp; more</p>
+        <h1>Tonestack</h1>
+        <p>Frequency response of a passive tone stack. Corner frequency <span class="pa-value">f = 1 / (2πRC) ≈ 129 Hz</span>, which is why the bass control bites where it does.</p>
+      </div>
+
+      <div class="pa-tabs" role="tablist">
+        <button role="tab" aria-selected="true">Response</button><button role="tab" aria-selected="false">Parts</button><button role="tab" aria-selected="false">How it works</button>
+      </div>
+
+      <div class="grid2">
+        <section class="pa-card">
+          <h2>Response</h2>
+          <div class="pa-canvas" style="height:220px;display:grid;place-items:center">
+            <svg viewBox="0 0 300 120" width="300" height="120" role="img" aria-label="Example curve">
+              <path d="M10 100 C80 100 100 30 150 30 S230 90 290 90" fill="none" stroke="#17141F" stroke-width="2.5"/>
+              <circle cx="150" cy="30" r="5" fill="#FF9E2C"/>
+            </svg>
+          </div>
+        </section>
+        <section class="pa-card">
+          <h3>Status</h3>
+          <div class="pa-note pa-note--ok" style="margin-bottom:12px">✓ Within limits</div>
+          <div class="pa-note pa-note--warn">⚠ Treble is 3 dB hot</div>
+        </section>
+      </div>
+
+      <section class="pa-card">
+        <h2>Parts list</h2>
+        <table class="pa-table">
+          <thead><tr><th>Ref</th><th>Part</th><th style="text-align:right">Value</th></tr></thead>
+          <tbody>
+            <tr><td>R1</td><td>Resistor, 1%</td><td class="num">56k</td></tr>
+            <tr><td>C1</td><td>Film capacitor</td><td class="num">22n</td></tr>
+            <tr><td>Q1</td><td>J201</td><td class="num">N-JFET</td></tr>
+          </tbody>
+        </table>
+        <div class="row" style="margin-top:16px"><button class="pa-btn pa-btn--primary">Export</button><button class="pa-btn">Copy link</button><button class="pa-btn pa-btn--quiet">Cancel</button><button class="pa-btn pa-btn--danger">Delete design</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+<footer class="pa-footer">Open hardware, free software. <a href="#">GitHub</a> · <a href="#">Licences</a> · <a href="#">Contact Us</a></footer>
+<script>
+document.getElementById('theme').addEventListener('click', e => {
+  const d = document.documentElement, dark = d.dataset.theme === 'dark';
+  d.dataset.theme = dark ? 'light' : 'dark'; e.target.textContent = dark ? 'Dark theme' : 'Light theme';
+});
+</script>
+</body>
+</html>

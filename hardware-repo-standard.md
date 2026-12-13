@@ -1,6 +1,6 @@
 # Hardware repository standard
 
-This describes how a Perspective Amplification pedal repository is laid out and documented. It applies to every `The...` repository in the GitHub organisation. Start a new one from the [`template-pedal`](https://github.com/perspective-amplification/template-pedal) template repository.
+This describes how a Perspective Amplification hardware repository is laid out and documented. It applies to every `The...` pedal repository in the GitHub organisation and, with the differences noted in its `AGENTS.md`, to other hardware such as test equipment and platforms. Companion firmware and software follow the [software repository standard](software-repo-standard.md); how repositories relate is in [project families](project-families.md). Start a new one from the [`template-pedal`](https://github.com/perspective-amplification/template-pedal) template repository.
 
 ## Principles
 
@@ -87,4 +87,4 @@ When copying a design from an older folder:
 
 ## Changing this standard
 
-Change it here first, then bring the pedal repositories into line, running `check_repo.py` on each. If the essential rules in the template `AGENTS.md` change, update the `AGENTS.md` in each repository.
+Change it here first, then bring the pedal repositories into line, running `check_repo.py` on each. If the template changes, update `template-pedal` too, and if the essential rules in its `AGENTS.md` change, update the `AGENTS.md` in each repository.
